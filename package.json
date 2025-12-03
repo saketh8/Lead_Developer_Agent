@@ -1,0 +1,15 @@
+{
+    "name": "lead-developer-agent",
+    "version": "1.0.0",
+    "description": "A lead developer agent using Google Antigravity",
+    "type": "module",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js"
+    },
+    "dependencies": {
+        "@mistralai/mistralai": "^1.10.0",
+        "dotenv": "^17.2.3",
+        "express": "^5.1.0"
+    }
+}

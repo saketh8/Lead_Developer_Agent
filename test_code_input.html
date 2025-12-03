@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Snippet Test - Agent Browser Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        label {
+            display: block;
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .analyze-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .clear-btn {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .clear-btn:hover {
+            background: #cbd5e0;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 100%);
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .result-content {
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .stat {
+            display: inline-block;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin: 5px 5px 5px 0;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .code-preview {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🤖 Agent Browser Test</h1>
+        <p class="subtitle">Test the agent's browser capabilities with code snippet analysis</p>
+
+        <label for="codeInput">Enter Your Code Snippet:</label>
+        <textarea id="codeInput"
+            placeholder="// Paste your code here...&#10;function example() {&#10;    console.log('Hello, World!');&#10;}">// Sample JavaScript function
+function greet(name) {
+    return `Hello, ${name}! Welcome to the Agent Browser Test.`;
+}
+
+// Test the function
+const message = greet('Developer');
+console.log(message);</textarea>
+
+        <div class="button-group">
+            <button class="analyze-btn" onclick="analyzeCode()">Analyze Code</button>
+            <button class="clear-btn" onclick="clearCode()">Clear</button>
+        </div>
+
+        <div class="result" id="result">
+            <h3>📊 Analysis Results</h3>
+            <div class="result-content" id="resultContent"></div>
+        </div>
+    </div>
+
+    <script>
+        function analyzeCode() {
+            const code = document.getElementById('codeInput').value;
+            const result = document.getElementById('result');
+            const resultContent = document.getElementById('resultContent');
+
+            if (!code.trim()) {
+                alert('Please enter some code first!');
+                return;
+            }
+
+            // Simple code analysis
+            const lines = code.split('\n').length;
+            const chars = code.length;
+            const words = code.split(/\s+/).filter(w => w.length > 0).length;
+
+            // Detect language (simple heuristic)
+            let language = 'Unknown';
+            if (code.includes('function') || code.includes('const') || code.includes('let')) {
+                language = 'JavaScript';
+            } else if (code.includes('def ') || code.includes('import ')) {
+                language = 'Python';
+            } else if (code.includes('public class') || code.includes('private ')) {
+                language = 'Java';
+            }
+
+            // Count functions (simple regex)
+            const functionCount = (code.match(/function\s+\w+/g) || []).length;
+            const arrowFunctionCount = (code.match(/=>\s*{/g) || []).length;
+            const totalFunctions = functionCount + arrowFunctionCount;
+
+            resultContent.innerHTML = `
+                <div>
+                    <span class="stat">Lines: ${lines}</span>
+                    <span class="stat">Characters: ${chars}</span>
+                    <span class="stat">Words: ${words}</span>
+                    <span class="stat">Language: ${language}</span>
+                    <span class="stat">Functions: ${totalFunctions}</span>
+                </div>
+                <div class="code-preview">${escapeHtml(code)}</div>
+            `;
+
+            result.classList.add('show');
+        }
+
+        function clearCode() {
+            document.getElementById('codeInput').value = '';
+            document.getElementById('result').classList.remove('show');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+
+</html>

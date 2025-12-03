@@ -1,0 +1,20 @@
+name: LeadDeveloper
+version: 1.0.0
+description: A lead developer agent that manages a designer and a coder.
+
+sub_agents:
+  - name: Designer
+    description: Researches design trends and creates design specifications.
+    tools:
+      - browser
+    model: mistral-large-latest
+
+  - name: Coder
+    description: Writes HTML and CSS code based on specifications.
+    tools:
+      - code_editor
+    model: mistral-large-latest
+
+tools:
+  - code_editor
+  - browser
